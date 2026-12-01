@@ -1,3 +1,5 @@
 repositories:
   - url: https://github.com/mrdalrymple/cicd.project-app
+  - url: https://github.com/mrdalrymple/cicd.project-app
+  - url: https://github.com/mrdalrymple/cicd.project-app.git
   - url: https://github.com/mrdalrymple/cicd.project-app-b

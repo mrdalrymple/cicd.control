@@ -8,3 +8,11 @@ repositories:
 images:
   prefix: localhost:15000/ci
   push: {}
+
+# Values are set on each server with `cicd secret set`, never here.
+credential_stores:
+  internal:
+    type: builtin
+    use: internal
+    credentials:
+      registry-push: {type: basic}

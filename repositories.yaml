@@ -2,3 +2,9 @@ repositories:
   - url: https://github.com/mrdalrymple/cicd.project-app
   - url: https://github.com/mrdalrymple/cicd.project-app-b
   - url: https://github.com/mrdalrymple/cicd.tool
+
+# Push the images stages run in to the registry in the CI/CD pod. "localhost" is
+# relative to each server, so every server using this file needs one there.
+images:
+  prefix: localhost:15000/ci
+  push: {}

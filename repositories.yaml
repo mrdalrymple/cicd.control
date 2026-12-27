@@ -3,11 +3,11 @@ repositories:
   - url: https://github.com/mrdalrymple/cicd.project-app-b
   - url: https://github.com/mrdalrymple/cicd.tool
 
-# Push the images stages run in to the registry in the CI/CD pod. "localhost" is
-# relative to each server, so every server using this file needs one there.
+# Push the images stages run in to the registry on the home server. "homebase"
+# is that server's name; browse the images at https://home.internal:5000.
 images:
-  prefix: localhost:15000/ci
-  push: {}
+  prefix: homebase:5000/ci
+  push: {store: internal, credential: registry-push}
 
 # Values are set on each server with `cicd secret set`, never here.
 credential_stores:

@@ -1,6 +1,12 @@
 repositories:
   - url: https://github.com/mrdalrymple/cicd.project-app
   - url: https://github.com/mrdalrymple/cicd.project-app-b
+    signing:
+      certificates:
+        release:
+          signer: authenticode-test
+          profiles:
+            preprod: {name: Greeter Preprod}
   - url: https://github.com/mrdalrymple/cicd.tool
 
 # Push the images stages run in to the registry on the home server. "homebase"
@@ -16,3 +22,15 @@ credential_stores:
     use: internal
     credentials:
       registry-push: {type: basic}
+
+# How files are signed. A pipeline asks for a certificate by ID; a repository's
+# entry above, or a shared entry here, says which signer and certificate it is.
+signing:
+  signers:
+    authenticode-test:
+      container: {dockerfile: signers/authenticode-test/Dockerfile}
+      platform: linux/amd64
+      directory: /files
+      command: sh /signer/sign.sh
+  profiles: [preprod]
+  default_profile: preprod

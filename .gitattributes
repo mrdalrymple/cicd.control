@@ -1,0 +1,2 @@
+# Copied into Linux images, so it must keep Unix line endings.
+*.sh text eol=lf
